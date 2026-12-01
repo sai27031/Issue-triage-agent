@@ -1,0 +1,25 @@
+{
+  "issues_tested": 40,
+  "accuracy": 0.4,
+  "failed_calls": 0,
+  "baseline_always_guess": {
+    "label": "enhancement",
+    "accuracy": 0.4
+  },
+  "truth_counts": {
+    "bug": 9,
+    "enhancement": 16,
+    "question": 15
+  },
+  "confusion (truth|predicted)": {
+    "bug|bug": 9,
+    "enhancement|bug": 13,
+    "enhancement|enhancement": 3,
+    "question|bug": 7,
+    "question|enhancement": 4,
+    "question|question": 4
+  },
+  "run_at": "2026-12-01T05:58:23+00:00",
+  "llm_model": "ollama:llama3.2",
+  "embedding_model": "ollama:nomic-embed-text"
+}

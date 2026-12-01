@@ -1,0 +1,20 @@
+{
+  "pairs_tested": 6,
+  "recall_at_1": 0.5,
+  "recall_at_3": 0.667,
+  "recall_at_5": 0.667,
+  "mean_reciprocal_rank": 0.556,
+  "missed_pairs": [
+    {
+      "issue": 877,
+      "duplicate_of": 453
+    },
+    {
+      "issue": 916,
+      "duplicate_of": 894
+    }
+  ],
+  "run_at": "2026-12-01T06:04:38+00:00",
+  "llm_model": "ollama:llama3.2",
+  "embedding_model": "ollama:nomic-embed-text"
+}
