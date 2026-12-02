@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Issue Triage Agent · Loguru #237</title>
+<style>
+:root{color-scheme:dark;--paper:#121920;--line:#39454d;--mint:#a2efc9;--muted:#afbdc6}
+*{box-sizing:border-box}body{margin:0;background:#0c1117;color:#edf2f5;font:16px/1.55 "Inter",system-ui,sans-serif}
+main,header{max-width:1040px;margin:auto;padding:24px}header{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);align-items:center}
+a{color:var(--mint)}header a{font-size:.88rem}h1,h2,p{margin:0 0 .75rem}h1{font:clamp(2.5rem,7vw,4.6rem)/1.03 Georgia,serif;letter-spacing:-.045em;max-width:800px;margin:16px 0 20px}
+h2{font-size:1.22rem}small,.meta{color:var(--muted)}.meta{font:14px/1.5 ui-monospace,monospace}section{padding:28px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}article{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:24px}
+ol{padding-left:26px}li{border-top:1px solid var(--line);padding:.5rem 0}li span{float:right;font-family:monospace;color:var(--muted)}summary{cursor:pointer;color:var(--mint)}
+textarea{width:100%;min-height:112px;resize:vertical;font:inherit;background:#0c1117;color:inherit;border:1px solid #60717f;border-radius:8px;padding:12px;margin:8px 0}
+button{font:inherit;font-weight:600;border-radius:7px;border:1px solid var(--line);background:transparent;color:inherit;padding:.55rem .95rem;cursor:pointer}button:first-of-type{background:var(--mint);color:#102019}
+button:disabled{opacity:.45;cursor:auto}:focus-visible{outline:3px solid #f3c86e;outline-offset:3px}#status{color:var(--mint);margin-top:14px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}main,header{padding:18px}article{padding:18px}}
+</style>
+</head>
+<body>
+<header><strong>Issue Triage Agent</strong><a href="https://github.com/sai27031/Issue-triage-agent">Source on GitHub ↗</a></header>
+<main>
+<section><div class="meta">Recorded agent run · <a href="https://github.com/Delgan/loguru/issues/237">Delgan/loguru #237</a></div>
+<h1>When a sink fails to stop.</h1>
+<p>A sink throws an exception during <code>stop()</code>, leaving its handler registered. The agent classified the report as a <strong>bug</strong> with <strong>medium confidence</strong>.</p>
+</section>
+<div class="grid"><article><h2>Search evidence</h2><p>The agent searched earlier issues and source files. The closest issue match scored 0.659.</p>
+<details open><summary>5 retrieved issues · similarity</summary><ol>
+<li><a href="https://github.com/Delgan/loguru/issues/227">#227 · Coroutine sink exceptions</a> <span>0.659</span></li>
+<li><a href="https://github.com/Delgan/loguru/issues/188">#188 · Logging with @logger.catch</a> <span>0.649</span></li>
+<li><a href="https://github.com/Delgan/loguru/issues/130">#130 · Notifier exceptions</a> <span>0.631</span></li>
+<li><a href="https://github.com/Delgan/loguru/issues/230">#230 · Per-sink line terminator</a> <span>0.610</span></li>
+<li><a href="https://github.com/Delgan/loguru/issues/184">#184 · Log file rename error</a> <span>0.606</span></li>
+</ol></details><h2>Why #227 was dropped</h2><p>The findings cited #227, but the agent called <code>get_issue</code> without an issue number. The lookup failed. The draft therefore omitted the reference.</p></article>
+<article><h2>Maintainer review</h2><p>The original maintainer decision was to reject the draft. Try your own decision below. Your edits and approval stay in this browser session.</p>
+<label for="draft"><strong>Draft reply</strong></label><textarea id="draft">Thanks for reporting this issue.</textarea>
+<div><button id="approve">Approve</button> <button id="reject">Reject</button> <button id="reset">Reset</button></div>
+<p id="status" role="status">Awaiting your review.</p></article></div>
+</main>
+<script>
+const draft = document.querySelector('#draft');
+const approve = document.querySelector('#approve');
+const reject = document.querySelector('#reject');
+const statusLine = document.querySelector('#status');
+function updateApproval() {
+  approve.disabled = !draft.value.trim() || draft.readOnly;
+  approve.textContent = draft.value === draft.defaultValue ? 'Approve' : 'Approve edit';
+}
+function finish(message) {
+  draft.readOnly = true;
+  reject.disabled = true;
+  updateApproval();
+  statusLine.textContent = message;
+}
+draft.addEventListener('input', updateApproval);
+approve.onclick = () => finish('Approved locally. Nothing was posted to GitHub.');
+reject.onclick = () => finish('Rejected locally. Nothing was posted to GitHub.');
+document.querySelector('#reset').onclick = () => {
+  draft.value = draft.defaultValue;
+  draft.readOnly = false;
+  reject.disabled = false;
+  updateApproval();
+  statusLine.textContent = 'Awaiting your review.';
+  draft.focus();
+};
+</script>
+</body></html>
