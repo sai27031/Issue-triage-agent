@@ -53,6 +53,23 @@ When you replay `--number N`, the agent can only see issues filed **before** N, 
 
 To post to GitHub, add `--post`. It needs a token with write access to `TARGET_REPO`, so use a repo you own for that.
 
+## Connect an MCP client
+
+After setup, download and index the repository as shown above. Keep Ollama running
+for semantic searches. Open the project root in VS Code on macOS or Linux and
+start `issue-triage` from `.vscode/mcp.json`. Other MCP clients can launch
+`python -m triage.mcp_server` over stdio from the project root using the virtual
+environment's Python interpreter.
+
+The server exposes the same read-only tools as the graph. Try asking the client
+to call `get_issue` with number 227, then use `search_similar_issues` and
+`search_code_files` with the query "Coroutine sink exceptions". Retrieved
+content goes to your connected client, so use a client you trust with the repository.
+
+Append `--before 237` to the server arguments to restrict issue lookup and
+search to earlier issues. Code search uses the indexed source snapshot.
+Publishing remains in the CLI's human approval workflow.
+
 ## Measure it
 
 ```bash

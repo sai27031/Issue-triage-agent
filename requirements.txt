@@ -6,3 +6,4 @@ langchain-text-splitters>=1.0,<2
 python-dotenv>=1.0
 requests>=2.31
 pytest>=8.0
+mcp>=1.30,<2
