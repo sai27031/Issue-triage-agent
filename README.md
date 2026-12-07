@@ -1,5 +1,7 @@
 # Issue Triage Agent
 
+[Try the interactive demo](https://issue-triage-agent.vercel.app/) to review a recorded run on Loguru #237. Review decisions stay in your browser.
+
 An open-source agent that triages new GitHub issues. For each issue it:
 
 1. **Labels it** (`bug`, `enhancement` or `question`).
@@ -70,6 +72,21 @@ Append `--before 237` to the server arguments to restrict issue lookup and
 search to earlier issues. Code search uses the indexed source snapshot.
 Publishing remains in the CLI's human approval workflow.
 
+### Verify the MCP tools
+
+In a live stdio session with the local Loguru index and Ollama, the query
+`Coroutine sink exceptions` returned #227 as the closest issue and
+`loguru/_logger.py` as the top code match. The client also retrieved #227
+with `get_issue`. The automated MCP test uses deterministic embeddings so it
+can run offline.
+
+If Ollama reports a Metal command queue or buffer allocation error on macOS,
+quit the running Ollama server and start it in CPU mode for this session:
+
+```bash
+LLAMA_ARG_DEVICE=none LLAMA_ARG_N_GPU_LAYERS=0 ollama serve
+```
+
 ## Measure it
 
 ```bash
@@ -87,6 +104,10 @@ Duplicate retrieval uses six reviewed Loguru pairs in [evals/duplicate_pairs.jso
 | Duplicate search | nomic-embed-text, 6 reviewed pairs | Recall@1 50% (3/6), recall@5 66.7% (4/6), MRR 0.556 |
 
 The revised classification prompt improved accuracy from 32.5% to 40% on the same 40 issues. It still predicted `bug` for 29 issues, nine of which carried that label. The duplicate benchmark is small, so a single pair changes recall by about 17 percentage points.
+
+### Live GitHub publishing
+
+The publishing smoke test used this repository. The test called the same publisher used after human approval, verified through the GitHub API that the reply and `question` label were present, then closed the issue and confirmed its closed status. [View the closed test issue](https://github.com/sai27031/Issue-triage-agent/issues/1).
 
 ## Project layout
 
